@@ -2724,3 +2724,42 @@ footer p {
     opacity: 0.5;
     cursor: wait;
 }
+
+
+
+
+
+
+/* ==================================
+   CONTACT FORM - FINAL STYLING
+   ================================== */
+
+/* Contact form success/error messages */
+#contact-status {
+    margin: 15px 0;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+#contact-status:empty {
+    display: none;
+}
+
+/* Disable SEND button while processing */
+.contact-form button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Hide the spam-trap field from visitors */
+.contact-trap {
+    position: absolute;
+    left: -9999px;
+}
+
+/* Space around Cloudflare Turnstile */
+.cf-turnstile {
+    margin: 15px 0;
+}
