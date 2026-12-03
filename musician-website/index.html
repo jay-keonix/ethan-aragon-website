@@ -39,7 +39,7 @@
 
             <div class="hero-content">
 
-                <form class="mailing-form">
+                <form class="mailing-form" action="/api/subscribe" method="POST">
 
                     <label for="email">EMAIL ADDRESS</label>
 
@@ -63,7 +63,9 @@
                     </button>
 
                     </div>
-
+                    
+                <p id="mailing-status" role="status" aria-live="polite"></p>
+                    
                 </form>
 
             </div>
