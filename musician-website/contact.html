@@ -7,8 +7,17 @@
 
     <title>Contact | Ethan Aragon</title>
 
-    <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="style.css">
+
+<script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer>
+</script>
+
 </head>
+
 
 <body>
 
@@ -61,7 +70,7 @@
                 fill out the form below.
             </p>
 
-            <form class="contact-form">
+            <form class="contact-form" action="/api/contact" method="POST">
 
                 <div class="form-group">
 
@@ -105,9 +114,34 @@
                 </div>
 
 
+                
+                <!-- Hidden spam protection -->
+                <div class="contact-trap" aria-hidden="true">
+                    <label for="contact-website">Website</label>
+                    <input
+                        type="text"
+                        id="contact-website"
+                        name="website"
+                        tabindex="-1"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <!-- Cloudflare Turnstile -->
+                <div
+                    class="cf-turnstile"
+                    data-sitekey="0x4AAAAAAGdz-0lw-B3LaL1k">
+                </div>
+
+                <!-- Contact form status -->
+                <p id="contact-status"
+                   role="status"
+                   aria-live="polite"></p>
+
                 <button type="submit">
                     SEND
                 </button>
+
 
             </form>
 
@@ -116,8 +150,8 @@
     </main>
 
 
-    <script src="script.js"></script>
+<script src="script.js"></script>
+<script src="contact-form.js"></script>
 
 </body>
-
 </html>
