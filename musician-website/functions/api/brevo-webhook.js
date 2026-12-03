@@ -48,11 +48,10 @@ export async function onRequestPost(context) {
 
         // Only process relevant subscription events
         const validEvents = [
-            "list_addition",
-            "unsubscribe",
-            "unsubscribed",
-            "contact_updated"
-        ];
+          "list_addition",
+          "unsubscribe",
+          "unsubscribed"
+         ];
 
         if (
             !validEvents.includes(event) ||
@@ -119,32 +118,34 @@ export async function onRequestPost(context) {
             contact.emailBlacklisted === true ||
             unsubscribedLists.includes(LIST_ID);
 
-        let newStatus = null;
+        
+let newStatus = null;
 
-        if (isBlocked) {
+if (event === "list_addition") {
 
-            newStatus = "unsubscribed";
+    // Only mark subscribed when Brevo reports
+    // an addition to Ethan's mailing list.
+    if (isOnOurList && !isBlocked) {
+        newStatus = "subscribed";
+    }
 
-        } else if (isOnOurList) {
+} else if (
+    event === "unsubscribe" ||
+    event === "unsubscribed"
+) {
 
-            newStatus = "subscribed";
+    const affectedLists = Array.isArray(payload.list_id)
+        ? payload.list_id.map(Number)
+        : [];
 
-        } else if (
-            event === "unsubscribe" ||
-            event === "unsubscribed"
-        ) {
+    if (
+        isBlocked ||
+        affectedLists.includes(LIST_ID)
+    ) {
+        newStatus = "unsubscribed";
+    }
+}
 
-            // Only use the unsubscribe event when it
-            // specifically identifies Ethan's list
-            const removedLists =
-                Array.isArray(payload.list_id)
-                    ? payload.list_id.map(Number)
-                    : [];
-
-            if (removedLists.includes(LIST_ID)) {
-                newStatus = "unsubscribed";
-            }
-        }
 
         if (!newStatus) {
             return Response.json({ ignored: true });
