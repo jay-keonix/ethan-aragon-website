@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shows | Ethan Aragon</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="shows-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="artist-name">
+                ETHAN ARAGON
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">HOME</a>
+                <a href="shows.html">SHOWS</a>
+                <a href="contact.html">CONTACT</a>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="shows-page machine">
+
+            <!-- Background Decorations -->
+            <div class="background-decorations" aria-hidden="true">
+
+                <!-- Floating Pixel Stars -->
+                <img
+                    src="images/decorations/star1.png"
+                    class="star shows-star-one"
+                    alt=""
+                >
+
+                <img
+                    src="images/decorations/star2.png"
+                    class="star shows-star-two"
+                    alt=""
+                >
+
+
+                <!-- Tracking Decorations -->
+                <div class="tracking-box shows-tracker-one">
+                    <span class="tracking-label">LIVE_04</span>
+                </div>
+
+                <div class="tracking-box shows-tracker-two"></div>
+
+
+                <!-- Floating Technical Text -->
+                <div class="ambient-readout shows-readout">
+                    <span>ARCHIVE // LIVE</span>
+                    <span class="ambient-subline">
+                        ETHAN ARAGON
+                    </span>
+                </div>
+
+
+                <!-- Moving Signal Line -->
+                <div class="ambient-scan shows-scan"></div>
+
+            </div>
+
+
+            <!-- Shows Heading -->
+            <div class="section-title-wrap">
+
+                <div class="section-title-box">
+
+                    <span class="section-kicker">
+                        LIVE // 004
+                    </span>
+
+                    <h1>SHOWS</h1>
+
+                </div>
+
+            </div>
+
+
+            
+<!-- Interactive 3D PSP -->
+<div class="shows-psp-stage machine__stage" id="shows-psp-stage">
+
+    <canvas
+        id="pspCanvas"
+        aria-label="Interactive PSP displaying Ethan Aragon's live shows"
+        tabindex="0">
+    </canvas>
+
+    <div class="shows-psp-loading" id="pspLoading" role="status">
+        LOADING PSP // PLEASE WAIT
+    </div>
+
+</div>
+
+
+
+
+<!-- Current Show Information -->
+<div class="shows-info" aria-live="polite">
+
+    <span class="shows-info-label">
+        EA // LIVE ARCHIVE
+    </span>
+
+    <h2 id="show-title">
+        LOADING SHOW
+    </h2>
+
+    <p id="show-description">
+        Select a performance using the PSP.
+    </p>
+
+    <p class="shows-status" id="show-status">
+        SHOW 00 / 00 // PHOTO 00 / 00
+    </p>
+
+    <a
+        id="show-instagram-link"
+        href="https://www.instagram.com/ethanaragonmusic/"
+        target="_blank"
+        rel="noopener noreferrer">
+        VIEW ON INSTAGRAM ↗
+    </a>
+
+</div>
+
+
+        </section>
+
+    </main>
+
+
+
+<!-- Existing Website Animations -->
+<script src="script.js"></script>
+
+<!-- Ethan's Shows and Photos -->
+<script src="shows-data.js"></script>
+
+<!-- Three.js Import Map -->
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+    }
+}
+</script>
+
+<!-- Interactive PSP Model -->
+<script type="module" src="shows-psp.js"></script>
+
+</body>
+</html>

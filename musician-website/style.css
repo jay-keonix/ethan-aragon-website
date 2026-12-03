@@ -1,0 +1,2703 @@
+/* Landing Page */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* Hero Dark Gradient */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at bottom right,
+        rgba(0, 0, 0, 0.75) 0%,
+        rgba(0, 0, 0, 0.35) 30%,
+        transparent 65%
+    );
+
+    z-index: 2;
+    pointer-events: none;
+}
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    padding: 30px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+}
+.artist-name {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+.nav-links a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+.hero-content {
+    position: absolute;
+
+    right: 40px;
+    bottom: 45px;
+
+    z-index: 5;
+
+    width: 400px;
+    max-width: calc(100% - 80px);
+}
+
+/* Song Discography */
+.discography {
+    padding: 100px 60px;
+    background-color: #000000;
+}
+.discography h2 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+}
+.album-list {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+
+    column-gap: 30px;
+    row-gap: 50px;
+}
+
+.album {
+    grid-column: span 2;
+    min-width: 0;
+}
+/* Center the last 3 songs on the second row */
+.album:nth-child(5) {
+    grid-column: 2 / span 2;
+}
+
+.album:nth-child(6) {
+    grid-column: 4 / span 2;
+}
+
+.album:nth-child(7) {
+    grid-column: 6 / span 2;
+}
+.album h3 {
+    margin-top: 18px;
+
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+.album p {
+    margin-top: 8px;
+
+    font-size: 14px;
+    color: #aaaaaa;
+}
+/* Latest Release */
+.latest-release {
+    padding: 100px 60px;
+    background-color: #000000;
+}
+.latest-release > h2 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+}
+.release-content {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+.release-cover {
+    width: 45%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.4s ease;
+}
+.release-cover:hover {
+    transform: scale(1.04) translateY(-10px);
+}
+.release-info {
+    flex: 1;
+}
+.release-info h3 {
+    font-size: 42px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+.release-info p {
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #aaaaaa;
+
+    margin-bottom: 35px;
+}
+.release-info audio {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* About */
+.about {
+    padding: 120px 60px;
+
+    display: flex;
+    align-items: center;
+    gap: 80px;
+
+    background-color: #000000;
+}
+.about-image {
+    width: 50%;
+}
+.about-image img {
+    width: 100%;
+    height: 650px;
+
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+.about-image img:hover {
+    transform: scale(1.015);
+}
+.about-content {
+    flex: 1;
+    max-width: 600px;
+}
+.about-content h2 {
+    font-size: 32px;
+    letter-spacing: 3px;
+
+    margin-bottom: 30px;
+}
+.about-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #cccccc;
+}
+.read-more-button {
+    margin-top: 30px;
+
+    background: none;
+    border: none;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+}
+.read-more-button {
+    margin-top: 30px;
+
+    background: none;
+    border: none;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: opacity 0.3s ease;
+}
+.read-more-button:hover {
+    opacity: 0.6;
+}
+
+/* About Section - Expandable Biography */
+
+.extended-bio {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+    margin-top: 0;
+
+    transition:
+        grid-template-rows 0.6s ease,
+        opacity 0.5s ease,
+        margin-top 0.5s ease;
+}
+
+/* Keep the text hidden when collapsed */
+
+.extended-bio > p {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Expanded Biography */
+
+.extended-bio.is-open {
+    grid-template-rows: 1fr;
+
+    opacity: 1;
+    margin-top: 20px;
+}
+
+/* Read More Button */
+
+.read-more-button {
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.read-more-button:hover {
+    opacity: 0.7;
+    transform: translateY(-3px);
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .extended-bio,
+    .read-more-button {
+        transition: none;
+    }
+}
+
+
+/* Footer */
+footer {
+    padding: 40px 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid #333333;
+}
+footer p {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #888888;
+}
+.social-links {
+    display: flex;
+    gap: 25px;
+}
+.social-links a {
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    transition: opacity 0.3s ease;
+}
+.social-links a:hover {
+    opacity: 0.5;
+}
+
+/* Contact Page */
+.contact-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    gap: 80px;
+
+    padding: 120px 60px 60px;
+}
+.contact-image {
+    width: 50%;
+}
+.contact-image img {
+    width: 100%;
+    height: 700px;
+
+    object-fit: cover;
+    object-position: center top;
+
+    display: block;
+}
+.contact-content {
+    flex: 1;
+    max-width: 600px;
+}
+.contact-content h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+.contact-content > p {
+    color: #aaaaaa;
+    line-height: 1.7;
+
+    margin-bottom: 45px;
+}
+.form-group {
+    margin-bottom: 30px;
+}
+.form-group label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 12px 0;
+
+    background: transparent;
+
+    border: none;
+    border-bottom: 1px solid #666666;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    border-bottom-color: #ffffff;
+}
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+.contact-form button {
+    margin-top: 10px;
+
+    padding: 14px 30px;
+
+    background-color: #ffffff;
+    color: #000000;
+
+    border: none;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: opacity 0.3s ease;
+}
+.contact-form button:hover {
+    opacity: 0.7;
+}
+
+/* Background Decorations */
+
+.discography,
+.latest-release,
+.about {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.background-decorations {
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Keep the main content above the stars */
+
+.discography > :not(.background-decorations),
+.latest-release > :not(.background-decorations),
+.about > :not(.background-decorations) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Shared Star Styling */
+
+.star {
+    position: absolute;
+
+    width: 500px;
+
+    opacity: 1;
+    filter: none;
+
+    image-rendering: pixelated;
+    mix-blend-mode: screen;
+}
+
+/* Discography Stars */
+
+.star-one {
+    top: -130px;
+    left: -150px;
+}
+
+.star-two {
+    bottom: -150px;
+    right: -100px;
+}
+
+/* Latest Release Stars */
+
+.star-three {
+    top: -120px;
+    right: -100px;
+}
+
+.star-four {
+    bottom: -170px;
+    left: 45%;
+}
+
+/* About Stars */
+
+.star-five {
+    top: -140px;
+    right: -140px;
+}
+
+.star-six {
+    bottom: -150px;
+    left: -150px;
+}
+
+/* Floating Star Animations */
+
+@keyframes starFloatOne {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(10deg);
+    }
+}
+
+@keyframes starFloatTwo {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(20px) rotate(-10deg);
+    }
+}
+
+.star-one,
+.star-three,
+.star-five {
+    animation: starFloatOne 12s ease-in-out infinite;
+}
+
+.star-two,
+.star-four,
+.star-six {
+    animation: starFloatTwo 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star {
+        animation: none;
+    }
+}
+
+/* Layout Corrections */
+
+/* Latest Release */
+
+.release-content {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+.release-cover {
+    width: 43%;
+    max-width: 520px;
+
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+
+    flex-shrink: 0;
+}
+
+.release-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* About */
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-image {
+    flex: 0 0 46%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 650px;
+
+    object-fit: cover;
+    display: block;
+}
+
+.about-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Smaller Screens */
+
+@media (max-width: 800px) {
+    .release-content,
+    .about {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .release-cover,
+    .about-image {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .about-image {
+        flex: none;
+    }
+
+    .about-image img {
+        height: auto;
+        max-height: 650px;
+    }
+
+    .star {
+        width: 500px;
+    }
+}
+/* Responsive Discography */
+
+@media (max-width: 1100px) {
+    .album-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .album:nth-child(5),
+    .album:nth-child(6),
+    .album:nth-child(7) {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 750px) {
+    .album-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .album:nth-child(5),
+    .album:nth-child(6),
+    .album:nth-child(7) {
+        grid-column: auto;
+    }
+
+    .discography {
+        padding: 70px 25px;
+    }
+}
+
+/* Tracking Box Decorations */
+
+.tracking-box {
+    position: absolute;
+
+    width: 52px;
+    height: 42px;
+
+    color: #ffffff;
+    opacity: 0.85;
+
+    background:
+        linear-gradient(white, white) left top / 12px 1px no-repeat,
+        linear-gradient(white, white) left top / 1px 12px no-repeat,
+
+        linear-gradient(white, white) right top / 12px 1px no-repeat,
+        linear-gradient(white, white) right top / 1px 12px no-repeat,
+
+        linear-gradient(white, white) left bottom / 12px 1px no-repeat,
+        linear-gradient(white, white) left bottom / 1px 12px no-repeat,
+
+        linear-gradient(white, white) right bottom / 12px 1px no-repeat,
+        linear-gradient(white, white) right bottom / 1px 12px no-repeat;
+
+    animation: trackerDrift 14s ease-in-out infinite;
+}
+
+/* Crosshair */
+
+.tracking-box::after {
+    content: "+";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-family: monospace;
+    font-size: 15px;
+}
+
+/* Small Technical Labels */
+
+.tracking-label {
+    position: absolute;
+
+    top: -17px;
+    left: 0;
+
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+}
+
+/* Smaller Tracking Markers */
+
+.tracker-two,
+.tracker-five,
+.tracker-seven {
+    width: 34px;
+    height: 28px;
+
+    opacity: 0.65;
+}
+
+/* Discography Positions */
+
+.tracker-one {
+    top: 5%;
+    right: 12%;
+}
+
+.tracker-two {
+    top: 48%;
+    left: 2%;
+}
+
+.tracker-three {
+    bottom: 4%;
+    right: 18%;
+}
+
+/* Latest Release Positions */
+
+.tracker-four {
+    top: 7%;
+    right: 18%;
+}
+
+.tracker-five {
+    bottom: 8%;
+    right: 5%;
+}
+
+/* About Positions */
+
+.tracker-six {
+    top: 6%;
+    right: 12%;
+}
+
+.tracker-seven {
+    bottom: 6%;
+    left: 12%;
+}
+
+/* Floating Animations */
+
+@keyframes trackerDrift {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(12px, -9px);
+    }
+}
+
+@keyframes trackerDriftReverse {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-10px, 12px);
+    }
+}
+
+/* Different Speeds and Directions */
+
+.tracker-two,
+.tracker-four,
+.tracker-seven {
+    animation-name: trackerDriftReverse;
+    animation-duration: 18s;
+    animation-delay: -6s;
+}
+
+.tracker-three,
+.tracker-six {
+    animation-duration: 22s;
+    animation-delay: -9s;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .tracking-box {
+        animation: none;
+    }
+}
+/* Ambient Background Elements */
+
+/* Floating Typography */
+
+.ambient-readout {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    color: #ffffff;
+    opacity: 0.7;
+
+    white-space: nowrap;
+
+    animation: ambientDrift 20s ease-in-out infinite;
+}
+
+.ambient-subline {
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.55;
+}
+
+/* Tiny Indicator Beside the Text */
+
+.ambient-readout::before {
+    content: "";
+
+    position: absolute;
+    top: 3px;
+    left: -13px;
+
+    width: 4px;
+    height: 4px;
+
+    background-color: #ffffff;
+    border-radius: 50%;
+
+    animation: indicatorPulse 5s ease-in-out infinite;
+}
+/* Moving Signal Lines */
+
+.ambient-scan {
+    position: absolute;
+
+    width: 90px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+    );
+
+    opacity: 0.75;
+
+    animation: ambientDriftReverse 24s ease-in-out infinite;
+}
+
+/* Moving Dot */
+
+.ambient-scan::after {
+    content: "";
+
+    position: absolute;
+
+    top: -2px;
+    left: 0;
+
+    width: 5px;
+    height: 5px;
+
+    background-color: #ffffff;
+    border-radius: 50%;
+
+    animation: signalTravel 8s ease-in-out infinite alternate;
+}
+/* Ambient Audio Waveform */
+
+.ambient-wave {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    height: 35px;
+
+    opacity: 0.7;
+
+    animation: ambientDrift 25s ease-in-out infinite;
+}
+
+.ambient-wave span {
+    display: block;
+
+    width: 2px;
+    height: 22px;
+
+    background-color: #ffffff;
+
+    transform: scaleY(0.4);
+
+    animation: wavePulse 3.2s ease-in-out infinite alternate;
+}
+
+/* Different Waveform Speeds */
+
+.ambient-wave span:nth-child(2n) {
+    animation-duration: 2.7s;
+    animation-delay: -1.2s;
+}
+
+.ambient-wave span:nth-child(3n) {
+    animation-duration: 3.8s;
+    animation-delay: -2s;
+}
+
+.ambient-wave span:nth-child(4n) {
+    animation-duration: 4.3s;
+    animation-delay: -0.8s;
+}
+/* Ambient Decoration Positions */
+
+/* Discography */
+
+.readout-catalog {
+    top: 25px;
+    left: 44%;
+    animation-duration: 21s;
+}
+
+.scan-discography {
+    bottom: 30px;
+    left: 11%;
+}
+
+/* Latest Release */
+
+.readout-audio {
+    top: 28px;
+    left: 52%;
+    animation-duration: 27s;
+    animation-delay: -8s;
+}
+
+.ambient-wave {
+    bottom: 38px;
+    right: 16%;
+}
+
+/* About */
+
+.readout-about {
+    top: 30px;
+    left: 7%;
+    animation-duration: 24s;
+    animation-delay: -12s;
+}
+
+.scan-about {
+    bottom: 35px;
+    right: 20%;
+    animation-duration: 29s;
+    animation-delay: -10s;
+}
+/* Ambient Background Animations */
+
+@keyframes ambientDrift {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    30% {
+        transform: translate(8px, -6px);
+    }
+
+    65% {
+        transform: translate(-5px, 5px);
+    }
+}
+
+@keyframes ambientDriftReverse {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    40% {
+        transform: translate(-9px, 7px);
+    }
+
+    75% {
+        transform: translate(5px, -5px);
+    }
+}
+
+@keyframes indicatorPulse {
+    0%, 100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes signalTravel {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(85px);
+    }
+}
+
+@keyframes wavePulse {
+    0% {
+        transform: scaleY(0.3);
+    }
+
+    50% {
+        transform: scaleY(0.9);
+    }
+
+    100% {
+        transform: scaleY(0.5);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .ambient-readout,
+    .ambient-readout::before,
+    .ambient-scan,
+    .ambient-scan::after,
+    .ambient-wave,
+    .ambient-wave span {
+        animation: none;
+    }
+}
+/* Hero Newsletter Form */
+
+.mailing-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    max-width: 450px;
+
+    margin-top: 25px;
+}
+
+/* Email Label */
+
+.mailing-form label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Email Input */
+
+.mailing-form input {
+    width: 100%;
+    padding: 12px 0;
+
+    background: transparent;
+
+    border: none;
+    border-bottom: 1px solid #aaaaaa;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    outline: none;
+    border-radius: 0;
+}
+
+/* Email Input When Clicked */
+
+.mailing-form input:focus {
+    border-bottom-color: #ffffff;
+}
+
+/* Placeholder Text */
+
+.mailing-form input::placeholder {
+    color: #cccccc;
+}
+
+/* Sign Up Button */
+
+.mailing-form button {
+    margin-top: 30px;
+    padding: 14px 30px;
+
+    background-color: #ffffff;
+    color: #000000;
+
+    border: none;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: opacity 0.3s ease;
+}
+
+/* Button Hover */
+
+.mailing-form button:hover {
+    opacity: 0.7;
+}
+/* Hero Text Spacing */
+
+.hero-content h1 {
+    margin-bottom: 12px;
+}
+
+.hero-quote {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.mailing-description {
+    line-height: 1.6;
+}
+/* Hero Newsletter Spacing Adjustments */
+
+.mailing-description {
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+.mailing-form {
+    margin-top: 8px;
+}
+
+.mailing-form label {
+    margin-bottom: 2px;
+}
+
+.mailing-form input {
+    padding: 6px 0;
+}
+
+.mailing-form button {
+    margin-top: 20px;
+}
+/* Stylized Section Title */
+
+.section-title-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 55px;
+}
+
+.section-title-box {
+    position: relative;
+    display: inline-block;
+
+    padding: 22px 38px 18px;
+
+    background-color: #000000;
+    border: 3px solid #ffffff;
+
+    transform: skew(-10deg);
+    box-shadow:
+        10px 10px 0 rgba(255, 255, 255, 0.18),
+        0 0 24px rgba(60, 160, 255, 0.28);
+}
+
+/* little angular tabs / extra shape pieces */
+.section-title-box::before {
+    content: "";
+    position: absolute;
+
+    top: -16px;
+    left: 18px;
+
+    width: 70px;
+    height: 16px;
+
+    background-color: #ffffff;
+
+    transform: skew(-35deg);
+}
+
+.section-title-box::after {
+    content: "";
+    position: absolute;
+
+    right: -26px;
+    top: 50%;
+
+    width: 38px;
+    height: 14px;
+
+    background-color: #ffffff;
+
+    transform: translateY(-50%) skew(-35deg);
+}
+
+.section-kicker {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #cfcfcf;
+
+    transform: skew(10deg);
+}
+
+.section-title-box h2,
+.section-title-box h1 {
+    margin: 0;
+
+    font-size: 48px;
+    letter-spacing: 4px;
+    color: #ffffff;
+
+    transform: skew(10deg);
+}
+/* Contact Title Adjustments */
+
+.contact-content .section-title-wrap {
+    margin-bottom: 30px;
+}
+/* Floating Section Headings */
+
+@keyframes headingFloat {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    30% {
+        transform: translate(3px, -5px);
+    }
+
+    65% {
+        transform: translate(-2px, -3px);
+    }
+}
+/* Continuous Heading Animations */
+
+/* Discography and Contact */
+.section-title-wrap {
+    animation: headingFloat 7s ease-in-out infinite;
+}
+
+/* Latest Release */
+.latest-release > h2 {
+    animation: headingFloat 8s ease-in-out infinite;
+    animation-delay: -2s;
+}
+
+/* About */
+.about-content > h2 {
+    display: inline-block;
+
+    animation: headingFloat 9s ease-in-out infinite;
+    animation-delay: -4s;
+}
+/* Contact Floating Animation */
+
+.contact-content .section-title-wrap {
+    animation-duration: 10s;
+    animation-delay: -3s;
+}
+/* Newsletter Bottom Row */
+
+.mailing-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Newsletter Description */
+
+.mailing-actions .mailing-description {
+    flex: 1;
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.mailing-actions button {
+    margin: 0;
+    min-height: 48px;
+
+    padding: 12px 24px;
+    flex-shrink: 0;
+}
+
+/* Album Cover Hover Effects */
+
+.album-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+
+    transition: transform 0.4s ease;
+}
+
+/* Actual Song Artwork */
+
+.album-art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: filter 0.4s ease;
+}
+
+/* Enlarge the Cover on Hover */
+
+.album-cover:hover {
+    transform: scale(1.03) translateY(-8px);
+}
+
+/* Blur the Artwork */
+
+.album-cover:hover .album-art {
+    filter: blur(3px);
+}
+
+
+/* Spotify and Bandcamp Hover Overlay */
+
+.platform-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    z-index: 2;
+
+    opacity: 0;
+    transform: translateY(10px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Reveal Logos on Hover */
+
+.album-cover:hover .platform-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Platform Icons - No Background Boxes */
+
+.platform-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 75px;
+    height: 75px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    backdrop-filter: none;
+
+    transition: transform 0.3s ease;
+}
+
+/* Both Logos White */
+
+.platform-icon.spotify img,
+.platform-icon.bandcamp img {
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+    display: block;
+
+    filter: brightness(0) invert(1)
+            drop-shadow(0 0 6px rgba(255,255,255,0.25));
+}
+
+/* Bandcamp is a Wider Shape */
+
+.platform-icon.bandcamp img {
+    width: 72px;
+    height: 72px;
+}
+
+/* Small screens */
+
+@media (max-width: 750px) {
+    .platform-overlay {
+        gap: 15px;
+    }
+
+    .platform-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .platform-icon.spotify img,
+    .platform-icon.bandcamp img {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .platform-overlay,
+    .platform-icon {
+        transition: none;
+    }
+}
+
+
+/* JavaScript Shooting Stars */
+
+/* Shared Shooting Star Styling */
+
+.shooting-star-head,
+.shooting-star-pixel {
+    position: absolute;
+    background-color: #ffffff;
+    pointer-events: none;
+}
+
+/* Bright Leading Point */
+
+.shooting-star-head {
+    width: 6px;
+    height: 6px;
+
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+/* Sharp Pixelated Shooting Star */
+
+.shooting-star-head.sharp {
+    border-radius: 0;
+
+    box-shadow:
+        0 0 5px rgba(255, 255, 255, 0.9),
+        0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Soft Glowing Shooting Star */
+
+.shooting-star-head.soft {
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px 3px rgba(255, 255, 255, 0.8),
+        0 0 22px rgba(150, 210, 255, 0.5);
+}
+
+/* Pixelated Trail */
+
+.shooting-star-pixel {
+    width: 3px;
+    height: 3px;
+
+    animation: pixelFade 650ms ease-out forwards;
+}
+
+/* Softer Trail Variation */
+
+.shooting-star-pixel.soft {
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    filter: blur(0.8px);
+}
+
+/* Particle Fade Animation */
+
+@keyframes pixelFade {
+    0% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.3) translateY(4px);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .shooting-star-head,
+    .shooting-star-pixel {
+        display: none;
+        animation: none;
+    }
+}
+
+/* Custom Latest Release Player */
+
+.release-player {
+    width: 100%;
+    max-width: 520px;
+
+    margin-top: 25px;
+    padding: 10px 0;
+
+    border: none;
+}
+
+/* Small Technical Text */
+
+.release-player-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #aaaaaa;
+}
+
+/* Player Layout */
+
+.release-player-main {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 18px;
+}
+
+/* Play Button */
+
+.release-play-button {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    background-color: #ffffff;
+    color: #000000;
+
+    border: none;
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Play Button Hover */
+
+.release-play-button:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    box-shadow: 0 0 18px rgba(70, 160, 255, 0.4);
+}
+
+/* Play Symbol */
+
+.release-play-symbol {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Progress Area */
+
+.release-timeline {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Progress Bar */
+
+.release-seek {
+    appearance: none;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        to right,
+        #ffffff var(--progress, 0%),
+        rgba(255, 255, 255, 0.35) var(--progress, 0%)
+    );
+
+    cursor: pointer;
+    outline-offset: 8px;
+}
+
+/* Progress Bar Handle */
+
+.release-seek::-webkit-slider-thumb {
+    appearance: none;
+
+    width: 8px;
+    height: 8px;
+
+    background: #ffffff;
+    border: none;
+    border-radius: 0;
+}
+
+.release-seek::-moz-range-thumb {
+    width: 8px;
+    height: 8px;
+
+    background: #ffffff;
+    border: none;
+    border-radius: 0;
+}
+
+/* Song Time */
+
+.release-time {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 13px;
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    color: #aaaaaa;
+}
+
+/* Hide Native Audio Interface */
+
+.release-player audio {
+    display: none;
+}
+
+/* Smaller Screens */
+
+@media (max-width: 750px) {
+    .release-player-main {
+        gap: 16px;
+    }
+
+    .release-play-button {
+        width: 52px;
+        height: 52px;
+    }
+
+    .release-player-top {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+
+/* ==================================
+   LATEST RELEASE - THREE COLUMN LAYOUT
+   ================================== */
+
+.release-content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.15fr)
+        minmax(0, 0.85fr);
+
+    align-items: center;
+    gap: 35px;
+}
+
+/* LEFT - Original Album Artwork */
+
+.release-cover {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.4s ease;
+}
+
+.release-cover:hover {
+    transform: scale(1.04) translateY(-10px);
+}
+
+/* MIDDLE - Song Information and Player */
+
+.release-info {
+    width: 100%;
+    min-width: 0;
+}
+
+.release-player {
+    width: 100%;
+    max-width: 520px;
+}
+
+
+/* ==================================
+   RIGHT - INLINE VINYL RECORD
+   ================================== */
+
+/* Hidden Until Play Is Clicked */
+
+.vinyl-stage {
+    width: 100%;
+    max-width: 340px;
+
+    justify-self: center;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(25px) scale(0.94);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease,
+        visibility 0s linear 0.9s;
+
+    pointer-events: none;
+}
+
+/* Fade In After First Play */
+
+.vinyl-stage.is-revealed {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0) scale(1);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease,
+        visibility 0s;
+}
+
+
+/* ==================================
+   VINYL RECORD DESIGN
+   ================================== */
+
+.vinyl-record {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    border: 1px solid #444444;
+
+    background: repeating-radial-gradient(
+        circle at center,
+        #090909 0px,
+        #191919 2px,
+        #0b0b0b 4px,
+        #202020 6px
+    );
+
+    box-shadow:
+        0 0 35px rgba(0, 0, 0, 0.8),
+        inset 0 0 20px rgba(255, 255, 255, 0.07);
+
+    animation: vinylSpin 9s linear infinite;
+    animation-play-state: paused;
+}
+
+/* Subtle Reflective Shine */
+
+.vinyl-record::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.09) 48%,
+        transparent 62%
+    );
+
+    pointer-events: none;
+}
+
+/* Album Artwork in Center of Vinyl */
+
+.vinyl-label {
+    position: relative;
+
+    width: 38%;
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    border: 3px solid #111111;
+    z-index: 1;
+}
+
+.vinyl-label img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+/* Hole in the Middle */
+
+.vinyl-label::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 9px;
+    height: 9px;
+
+    background: #dddddd;
+    border: 2px solid #555555;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+/* Small Typography Under Vinyl */
+
+.vinyl-caption {
+    display: block;
+
+    margin-top: 20px;
+
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #888888;
+}
+
+
+/* ==================================
+   VINYL ANIMATION
+   ================================== */
+
+@keyframes vinylSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Rotate Only When Music Is Playing */
+
+.vinyl-stage.is-playing .vinyl-record {
+    animation-play-state: running;
+}
+
+
+/* ==================================
+   RESPONSIVE LAYOUT
+   ================================== */
+
+/* Tablets */
+
+@media (max-width: 1150px) {
+
+    .release-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .vinyl-stage {
+        grid-column: 1 / -1;
+        max-width: 280px;
+    }
+}
+
+/* Phones */
+
+@media (max-width: 750px) {
+
+    .release-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .release-cover {
+        max-width: 100%;
+    }
+
+    .vinyl-stage {
+        grid-column: auto;
+        max-width: 260px;
+        max-height: 0;
+        overflow: hidden;
+    }
+
+    .vinyl-stage.is-revealed {
+        max-height: 350px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vinyl-stage {
+        transition: none;
+    }
+
+    .vinyl-record {
+        animation: none;
+    }
+}
+@media (min-width: 1151px) {
+
+    .release-content {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.05fr)
+            minmax(0, 1fr);
+
+        gap: 28px;
+    }
+
+    .vinyl-stage {
+        max-width: 420px;
+    }
+}
+.vinyl-record {
+    background:
+        radial-gradient(
+            circle at 30% 20%,
+            rgba(255, 255, 255, 0.08),
+            transparent 45%
+        ),
+        repeating-radial-gradient(
+            circle at center,
+            #090a0c 0px,
+            #17191d 2px,
+            #08090b 4px,
+            #1c1e22 6px
+        );
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.7),
+        inset 0 0 30px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+
+    transition: box-shadow 0.5s ease;
+}
+
+/* Soft reflection across the grooves */
+
+.vinyl-record::before {
+    background: linear-gradient(
+        135deg,
+        transparent 25%,
+        rgba(170, 205, 255, 0.03) 38%,
+        rgba(255, 255, 255, 0.10) 48%,
+        rgba(170, 205, 255, 0.03) 58%,
+        transparent 70%
+    );
+}
+
+/* Gentle blue illumination while playing */
+
+.vinyl-stage.is-playing .vinyl-record {
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.7),
+        0 0 35px rgba(65, 135, 220, 0.18),
+        inset 0 0 25px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(120, 175, 255, 0.15);
+}
+
+/* Slight definition around center artwork */
+
+.vinyl-label {
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.15),
+        0 0 15px rgba(60, 120, 200, 0.12);
+}
+
+/* Technical text underneath vinyl */
+
+.vinyl-caption {
+    letter-spacing: 2.5px;
+    color: #999999;
+}
+/* Allow interaction after vinyl appears */
+.vinyl-stage.is-revealed {
+    pointer-events: auto;
+}
+
+/* Show that the record is draggable */
+.vinyl-record {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+/* Temporarily stop automatic rotation while dragging */
+.vinyl-record.is-dragging {
+    cursor: grabbing;
+    animation-play-state: paused !important;
+}
+
+/* Prevent the center artwork from being dragged separately */
+.vinyl-label img {
+    pointer-events: none;
+    user-select: none;
+}
+/* Allow the vinyl to spin freely after being flicked */
+
+.vinyl-record.is-flicking {
+    animation-play-state: paused !important;
+    cursor: grab;
+}
+/* About Biography Expandable Window */
+
+.bio-window {
+    overflow: hidden;
+
+    transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bio-text {
+    margin: 0;
+}
+
+/* Hide the additional text until requested */
+
+.bio-extra[hidden] {
+    display: none;
+}
+
+/* Keep button close to the biography */
+
+.read-more-button {
+    margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bio-window {
+        transition: none;
+    }
+}
+
+/* Make Music Platform Icons Clickable */
+
+.platform-icon {
+    pointer-events: auto;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Slight enlargement when hovering over an icon */
+
+.platform-icon:hover {
+    transform: scale(1.12);
+}
+
+/* Make icons accessible using the keyboard */
+
+.album-cover:focus-within .platform-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.platform-icon:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+/* ==================================
+   LATEST RELEASE AUDIO WAVEFORM
+   ================================== */
+
+/* Artwork Container */
+
+.release-artwork {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+
+    transition: transform 0.4s ease;
+}
+
+/* Keep the original artwork filling its column */
+
+.release-artwork .release-cover {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    display: block;
+}
+
+/* Keep artwork and waveform together on hover */
+
+.release-artwork:hover {
+    transform: scale(1.04) translateY(-10px);
+}
+
+.release-artwork:hover .release-cover {
+    transform: none;
+}
+
+
+/* Waveform Above Artwork */
+
+.release-waveform {
+    position: absolute;
+
+    bottom: calc(100% + 14px);
+    left: 5%;
+    width: 90%;
+    height: 44px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    pointer-events: none;
+
+    /* Hidden and flat initially */
+    opacity: 0;
+    transform: scaleY(0);
+
+    transform-origin: center;
+
+    transition:
+        transform 0.22s ease-out,
+        opacity 0.13s ease 0.17s;
+}
+
+
+/* Individual Waveform Bars */
+
+.release-waveform span {
+    width: 3px;
+    height: var(--h);
+
+    flex-shrink: 0;
+
+    background-color: #ffffff;
+
+    box-shadow:
+        0 0 6px rgba(120, 180, 255, 0.35);
+
+    animation: releaseWave 0.7s ease-in-out infinite alternate;
+    animation-play-state: paused;
+}
+
+/* Different rhythms for natural-looking movement */
+
+.release-waveform span:nth-child(2n) {
+    animation-duration: 0.55s;
+    animation-delay: -0.3s;
+}
+
+.release-waveform span:nth-child(3n) {
+    animation-duration: 0.9s;
+    animation-delay: -0.5s;
+}
+
+.release-waveform span:nth-child(5n) {
+    animation-duration: 0.65s;
+    animation-delay: -0.2s;
+}
+
+
+/* Waveform Animation */
+
+@keyframes releaseWave {
+    0% {
+        transform: scaleY(0.25);
+    }
+
+    50% {
+        transform: scaleY(0.65);
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+
+/* Show Waveform When Music Plays */
+
+.release-content:has(.vinyl-stage.is-playing) .release-waveform {
+    opacity: 1;
+    transform: scaleY(1);
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.12s ease;
+}
+
+.release-content:has(.vinyl-stage.is-playing) .release-waveform span {
+    animation-play-state: running;
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .release-waveform,
+    .release-artwork {
+        transition: none;
+    }
+
+    .release-waveform span {
+        animation: none;
+    }
+}
+/*JS anim */
+.release-waveform span {
+    animation: none !important;
+
+    transform: scaleY(0.05);
+    transform-origin: center;
+
+    transition: transform 0.08s ease-out;
+}
+
+/* Slightly brighter while music plays */
+
+.release-content:has(.vinyl-stage.is-playing)
+.release-waveform span {
+    box-shadow:
+        0 0 8px rgba(130, 190, 255, 0.5);
+}
+
+
+
+
+
+/* ==================================
+   SHOWS PAGE
+   ================================== */
+
+.shows-page {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 100vh;
+    padding: 140px 40px 70px;
+
+    background-color: #000000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Keep the main content above the background */
+
+.shows-page > :not(.background-decorations) {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==================================
+   SHOWS BACKGROUND STARS
+   ================================== */
+
+/* First Pixel Star */
+
+.shows-star-one {
+    top: -140px;
+    left: -160px;
+
+    width: 500px;
+
+    animation: starFloatOne 12s ease-in-out infinite;
+}
+
+/* Second Pixel Star */
+
+.shows-star-two {
+    bottom: -160px;
+    right: -130px;
+
+    width: 500px;
+
+    animation: starFloatTwo 16s ease-in-out infinite;
+}
+
+
+/* ==================================
+   SHOWS TRACKING DECORATIONS
+   ================================== */
+
+.shows-tracker-one {
+    top: 22%;
+    right: 10%;
+}
+
+.shows-tracker-two {
+    bottom: 20%;
+    left: 7%;
+
+    width: 34px;
+    height: 28px;
+
+    opacity: 0.65;
+}
+
+
+/* ==================================
+   SHOWS AMBIENT ELEMENTS
+   ================================== */
+
+.shows-readout {
+    top: 38%;
+    left: 6%;
+
+    animation-duration: 24s;
+    animation-delay: -8s;
+}
+
+.shows-scan {
+    bottom: 13%;
+    right: 16%;
+
+    animation-duration: 27s;
+    animation-delay: -10s;
+}
+
+
+/* ==================================
+   LARGER PSP DISPLAY AREA
+   ================================== */
+
+.shows-psp-stage {
+    position: relative;
+
+    width: 100%;
+    max-width: 1300px;
+
+    height: 62vh;
+    min-height: 380px;
+    max-height: 750px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto;
+}
+
+
+/* Temporary message until PSP is added */
+
+.shows-psp-placeholder {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    color: #777777;
+    text-align: center;
+}
+
+
+/* ==================================
+   SHOWS INFORMATION
+   ================================== */
+
+.shows-info {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 10px auto 0;
+
+    text-align: center;
+}
+
+.shows-info-label {
+    display: block;
+
+    margin-bottom: 14px;
+
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #888888;
+}
+
+.shows-info h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.shows-info p {
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #aaaaaa;
+}
+
+
+/* ==================================
+   SHOWS PAGE MOBILE
+   ================================== */
+
+@media (max-width: 750px) {
+
+    .shows-page {
+        padding: 130px 20px 50px;
+    }
+
+    .shows-psp-stage {
+        height: 42vh;
+        min-height: 240px;
+    }
+
+    .shows-star-one {
+        width: 350px;
+        left: -170px;
+    }
+
+    .shows-star-two {
+        width: 350px;
+        right: -170px;
+    }
+
+    .shows-info h2 {
+        font-size: 20px;
+    }
+
+    .shows-header .navbar {
+        padding: 24px 20px;
+    }
+
+    .shows-header .artist-name {
+        font-size: 18px;
+    }
+
+    .shows-header .nav-links {
+        gap: 12px;
+    }
+
+    .shows-header .nav-links a {
+        font-size: 11px;
+    }
+
+    .shows-page .section-title-box h1 {
+        font-size: 36px;
+    }
+}
+
+
+/* ==================================
+   REDUCED MOTION
+   ================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shows-page .star,
+    .shows-page .tracking-box,
+    .shows-page .ambient-readout,
+    .shows-page .ambient-scan,
+    .shows-page .section-title-wrap {
+        animation: none;
+    }
+}
+
+
+/* ==================================
+   SHOWS - INTERACTIVE 3D PSP
+   ================================== */
+
+/* The 3D canvas fills the PSP stage */
+
+.shows-psp-stage #pspCanvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    background: transparent;
+
+    cursor: grab;
+    touch-action: none;
+}
+
+/* Loading message */
+
+.shows-psp-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: #aaaaaa;
+    text-align: center;
+
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+}
+
+/* Hide loading message once model appears */
+
+.shows-psp-loading.is-off {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Show and photo counter */
+
+.shows-status {
+    margin-top: 18px;
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+
+    color: #777777;
+}
+
+/* Instagram post link */
+
+.shows-info #show-instagram-link {
+    display: inline-block;
+    margin-top: 22px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+
+    border-bottom: 1px solid #777777;
+    padding-bottom: 6px;
+
+    transition:
+        opacity 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.shows-info #show-instagram-link:hover {
+    opacity: 0.65;
+    border-color: #ffffff;
+}
+
+.shows-info #show-instagram-link[hidden] {
+    display: none;
+}
+
+/* Keyboard accessibility */
+
+.shows-psp-stage #pspCanvas:focus-visible {
+    outline: 1px solid #777777;
+    outline-offset: -2px;
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+
+    .shows-psp-stage {
+        height: 40vh;
+        min-height: 240px;
+    }
+
+    .shows-status {
+        font-size: 10px;
+    }
+
+    .shows-info #show-instagram-link {
+        font-size: 11px;
+    }
+}
+
+
+/* ==================================
+   SHOWS PAGE - NAVBAR TEXT VISIBILITY
+   ================================== */
+
+.shows-header .artist-name {
+    position: relative;
+    isolation: isolate;
+
+    /* Subtle shadow for readability */
+    text-shadow:
+        0 0 8px rgba(0, 0, 0, 1),
+        0 0 16px rgba(0, 0, 0, 0.9);
+}
+
+/* Soft black gradient behind the artist name */
+
+.shows-header .artist-name::before {
+    content: "";
+
+    position: absolute;
+    inset: -25px -40px;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.98) 0%,
+        rgba(0, 0, 0, 0.85) 40%,
+        rgba(0, 0, 0, 0.45) 65%,
+        transparent 85%
+    );
+}
