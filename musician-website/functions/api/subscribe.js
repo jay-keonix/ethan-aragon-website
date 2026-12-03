@@ -1,23 +1,25 @@
 
 /* ==================================
-   ETHAN ARAGON - NEWSLETTER DATABASE
+   ETHAN ARAGON - NEWSLETTER SIGNUP
+   CLOUDFLARE D1 + BREVO
    ================================== */
 
 export async function onRequestPost(context) {
 
     const database = context.env.DB;
+    const brevoKey = context.env.BREVO_API_KEY;
 
-    // Check that the database is connected
-    if (!database) {
+    // Check required services
+    if (!database || !brevoKey) {
         return Response.json(
-            { error: "Database connection unavailable." },
+            { error: "Newsletter service is unavailable." },
             { status: 500 }
         );
     }
 
     try {
 
-        // Get the submitted email
+        // Read the email from the existing signup form
         const formData = await context.request.formData();
         const submittedEmail = formData.get("email");
 
@@ -30,7 +32,7 @@ export async function onRequestPost(context) {
 
         const email = submittedEmail.trim().toLowerCase();
 
-        // Check if the email looks valid
+        // Validate the email address
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (
@@ -43,25 +45,74 @@ export async function onRequestPost(context) {
             );
         }
 
-        // Save the email in D1
-        // Ignore addresses already subscribed
+        // Request double opt-in confirmation from Brevo
+        const brevoResponse = await fetch(
+            "https://api.brevo.com/v3/contacts/doubleOptinConfirmation",
+            {
+                method: "POST",
+                headers: {
+                    "api-key": brevoKey,
+                    "Content-Type": "application/json",
+                    "accept": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+
+                    // Ethan Aragon Updates mailing list
+                    includeListIds: [3],
+
+                    // Subscription confirmation template
+                    templateId: 1,
+
+                    // Where visitors go after confirming
+                    redirectionUrl:
+                        "https://ethan-aragon-website.pages.dev/"
+                })
+            }
+        );
+
+        // Stop if Brevo rejects the request
+        if (!brevoResponse.ok) {
+
+            const details = await brevoResponse.text();
+
+            console.error(
+                "Brevo error:",
+                brevoResponse.status,
+                details
+            );
+
+            return Response.json(
+                {
+                    error:
+                        "Unable to send confirmation email right now."
+                },
+                { status: 502 }
+            );
+        }
+
+        // Store the signup request in Cloudflare D1
+        // New signups remain pending until confirmed
         await database.prepare(
-            "INSERT OR IGNORE INTO subscribers (email) VALUES (?)"
+            `INSERT OR IGNORE INTO subscribers (email, status)
+             VALUES (?, 'pending')`
         )
         .bind(email)
         .run();
 
+        // Tell the visitor to check their inbox
         return Response.json({
             success: true,
-            message: "Thanks for signing up!"
+            message: "Check your inbox to confirm your subscription!"
         });
 
     } catch (error) {
 
-        console.error("Newsletter error:", error);
+        console.error("Newsletter signup error:", error);
 
         return Response.json(
-            { error: "Unable to subscribe right now." },
+            { error: "Unable to process your signup." },
             { status: 500 }
         );
 
