@@ -67,7 +67,7 @@ export async function onRequestPost(context) {
 
                     // Where visitors go after confirming
                     redirectionUrl:
-                        "https://ethan-aragon-website.pages.dev/"
+                        "https://ethanaragon.fyi/",
                 })
             }
         );
