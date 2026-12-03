@@ -2701,3 +2701,26 @@ footer p {
         transparent 85%
     );
 }
+
+/* ==================================
+   NEWSLETTER CONFIRMATION MESSAGE
+   ================================== */
+
+#mailing-status {
+    margin-top: 12px;
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    color: #ffffff;
+}
+
+#mailing-status:empty {
+    display: none;
+}
+
+.mailing-form button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
