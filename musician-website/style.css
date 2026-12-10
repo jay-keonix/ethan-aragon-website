@@ -2763,3 +2763,215 @@ footer p {
 .cf-turnstile {
     margin: 15px 0;
 }
+
+/*MOBILE-ONLY VISUAL IMPROVEMENTS*/
+
+@media (max-width: 750px) {
+
+    /* Navigation */
+    .navbar {
+        padding: 22px 18px;
+        gap: 12px;
+    }
+
+    .artist-name {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Homepage hero */
+    .hero {
+        min-height: 650px;
+        height: 100svh;
+    }
+
+    .hero-image {
+        object-position: center;
+    }
+
+    .hero-content {
+        left: 20px;
+        right: 20px;
+        bottom: 35px;
+        width: auto;
+        max-width: none;
+    }
+
+    .mailing-actions {
+        gap: 12px;
+    }
+
+    .mailing-actions .mailing-description {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .mailing-actions button {
+        padding: 12px 16px;
+        font-size: 11px;
+    }
+
+    /* Smaller background decorations */
+    .discography .star,
+    .latest-release .star,
+    .about .star {
+        width: 200px;
+        max-width: none;
+    }
+
+    /* Discography stars */
+    .star-one {
+        top: -45px;
+        left: -80px;
+    }
+
+    .star-two {
+        bottom: -55px;
+        right: -80px;
+    }
+
+    /* Latest Release stars */
+    .star-three {
+        top: -55px;
+        right: -85px;
+    }
+
+    .star-four {
+        bottom: -65px;
+        left: -65px;
+    }
+
+    /* About stars */
+    .star-five {
+        top: -55px;
+        right: -85px;
+    }
+
+    .star-six {
+        bottom: -65px;
+        left: -75px;
+    }
+
+    /* Discography: actual two-column grid */
+    .album-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 14px;
+    }
+
+    .album,
+    .album:nth-child(5),
+    .album:nth-child(6),
+    .album:nth-child(7) {
+        grid-column: auto;
+    }
+
+    .album h3 {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .album p {
+        font-size: 12px;
+    }
+
+    /* More balanced section spacing */
+    .discography,
+    .latest-release {
+        padding: 75px 22px;
+    }
+
+    .about {
+        padding: 75px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 35px;
+    }
+
+    .about-image {
+        width: 100%;
+        flex: none;
+    }
+
+    .about-image img {
+        height: auto;
+        max-height: 480px;
+        object-fit: cover;
+    }
+
+    /* Section heading boxes */
+    .section-title-wrap {
+        margin-bottom: 38px;
+    }
+
+    .section-title-box {
+        padding: 16px 24px;
+    }
+
+    .section-title-box h1,
+    .section-title-box h2 {
+        font-size: 30px;
+        letter-spacing: 2px;
+    }
+
+    /* Contact page */
+    .contact-page {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 110px 22px 55px;
+        gap: 40px;
+    }
+
+    .contact-image {
+        width: 100%;
+    }
+
+    .contact-image img {
+        width: 100%;
+        height: auto;
+        max-height: 460px;
+        object-fit: cover;
+    }
+
+    .contact-content {
+        width: 100%;
+        max-width: none;
+    }
+
+    .contact-content > p {
+        margin-bottom: 30px;
+    }
+}
+
+/* Extra-small phone adjustments */
+@media (max-width: 380px) {
+    .artist-name {
+        font-size: 15px;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .mailing-actions .mailing-description {
+        font-size: 12px;
+    }
+
+    .discography .star,
+    .latest-release .star,
+    .about .star {
+        width: 160px;
+    }
+}
